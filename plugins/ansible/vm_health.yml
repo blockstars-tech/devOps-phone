@@ -1,0 +1,27 @@
+---
+# Health check playbook for devopsphone VM plugin.
+# Exits non-zero if docker is unhealthy or root disk usage exceeds disk_warn_percent.
+
+- name: devopsphone vm health
+  hosts: all
+  gather_facts: false
+
+  vars:
+    disk_warn_percent: 90
+
+  tasks:
+    - name: docker ps
+      ansible.builtin.command: docker ps
+      register: docker_ps
+      changed_when: false
+      failed_when: docker_ps.rc != 0
+
+    - name: root disk usage percent
+      ansible.builtin.shell: df -P / | tail -1 | awk '{print $5}' | tr -d '%'
+      register: disk_pct
+      changed_when: false
+
+    - name: fail if disk usage too high
+      ansible.builtin.fail:
+        msg: "disk usage {{ disk_pct.stdout }}% exceeds {{ disk_warn_percent }}%"
+      when: disk_pct.stdout | int >= disk_warn_percent

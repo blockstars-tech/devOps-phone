@@ -1,0 +1,26 @@
+# Rust
+/target/
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Your real deployment config (keep *.example.toml in the repo)
+config/cluster.toml
+config/devopsphone.local.toml
+
+# Ansible / SSH (real hosts and keys)
+plugins/ansible/inventory.ini
+plugins/ansible/inventory/*.ini
+!plugins/ansible/inventory.example.ini
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/

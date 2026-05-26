@@ -1,0 +1,14 @@
+id = "main-api-health"
+enabled = true
+interval_seconds = 30
+timeout_seconds = 10
+
+command = "bash"
+args = ["plugins/scripts/http_check.sh"]
+
+[config]
+url = "https://domain.com/health"
+expected_status = 200
+expected_body_contains = "ok"
+down_summary = "Main API is down (from this observer)"
+

@@ -1,0 +1,32 @@
+# Copy to config/cluster.toml and set enabled = true in devopsphone.toml [cluster].
+
+[cluster]
+listen_addr = "0.0.0.0:8787"
+shared_secret_env = "DEVOPSPHONE_MESH_SECRET"
+observation_ttl_seconds = 180
+heartbeat_stale_seconds = 120
+
+# Nodes that may send Telegram/etc. One leader is elected per incident.
+notify_nodes = ["devopsphone-armenia-1", "germany-1", "china-1"]
+
+[[neighbors]]
+id = "germany-1"
+url = "http://127.0.0.1:8788"
+
+[[neighbors]]
+id = "china-1"
+url = "http://127.0.0.1:8789"
+
+# Quorum policies for multi-observer checks.
+[[policies]]
+check_id = "main-api-health"
+observers = ["devopsphone-armenia-1", "germany-1", "china-1"]
+
+[policies.warning]
+min_failing_observers = 1
+max_failing_observers = 2
+severity = "warning"
+
+[policies.critical]
+min_failing_observers = 3
+severity = "critical"

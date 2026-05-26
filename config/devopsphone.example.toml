@@ -1,0 +1,19 @@
+# Copy to config/devopsphone.toml (or set DEVOPSPHONE_CONFIG).
+# Safe to commit: no secrets here — use .env for tokens and keys.
+
+node_name = "devopsphone-node-1"
+
+tick_seconds = 5
+notify_cooldown_seconds = 300
+notify_on_recovery = true
+
+[paths]
+workspace_root = "."
+checks_dir = "plugins/checks"
+notifiers_dir = "plugins/notifiers"
+
+legacy_http_checks = false
+
+[cluster]
+enabled = false
+config_path = "config/cluster.toml"

@@ -1,0 +1,11 @@
+id = "telegram"
+# Set enabled = true and export TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID (see .env.example)
+enabled = false
+
+command = "bash"
+args = ["plugins/scripts/telegram_notify.sh"]
+
+[config]
+bot_token_env = "TELEGRAM_BOT_TOKEN"
+chat_id_env = "TELEGRAM_CHAT_ID"
+

@@ -1,0 +1,21 @@
+node_name = "devopsphone-armenia-1"
+
+# Scheduler wakes every N seconds and runs checks whose interval has elapsed.
+tick_seconds = 5
+
+# While a check stays failing, re-notify at most once per cooldown window.
+notify_cooldown_seconds = 300
+notify_on_recovery = true
+
+[paths]
+workspace_root = "."
+checks_dir = "plugins/checks"
+notifiers_dir = "plugins/notifiers"
+
+# Legacy built-in checks in this file (off by default; use plugin manifests instead).
+legacy_http_checks = false
+
+# Multi-observer mesh (copy config/cluster.example.toml → config/cluster.toml).
+[cluster]
+enabled = false
+config_path = "config/cluster.toml"

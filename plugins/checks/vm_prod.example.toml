@@ -1,0 +1,15 @@
+id = "us-vm-prod"
+enabled = false
+interval_seconds = 60
+timeout_seconds = 120
+
+command = "bash"
+args = ["plugins/scripts/ansible_vm_check.sh"]
+
+[config]
+inventory_file = "plugins/ansible/inventory.example.ini"
+host = "prod-1"
+playbook = "plugins/ansible/vm_health.yml"
+private_key_env = "DEVOPSPHONE_SSH_KEY"
+disk_warn_percent = 90
+down_summary = "US production VM health check failed"

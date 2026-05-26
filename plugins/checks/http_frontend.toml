@@ -1,0 +1,12 @@
+id = "frontend"
+enabled = true
+interval_seconds = 30
+timeout_seconds = 10
+
+command = "bash"
+args = ["plugins/scripts/http_check.sh"]
+
+[config]
+url = "https://domain.com"
+expected_status = 200
+down_summary = "Frontend is unreachable (from this observer)"
